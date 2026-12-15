@@ -28,6 +28,7 @@ import type { QuotaBodyProps } from '../../types';
 export function CodexQuotaBody({
   quota,
   classes,
+  hidePlan = false,
   planItems,
   afterPlan,
 }: QuotaBodyProps<CodexQuotaState>) {
@@ -82,14 +83,14 @@ export function CodexQuotaBody({
 
   return (
     <>
-      {(planLabel ||
+      {((!hidePlan && planLabel) ||
         expiryDisplay ||
         creditsUnlimited ||
         creditBalance !== null ||
         rateLimitResetCreditsAvailableCount !== null ||
         planItems) && (
         <div className={classes.codexPlan}>
-          {planLabel && (
+          {!hidePlan && planLabel && (
             <span className={classes.codexPlanItem} data-quota-plan="">
               <span className={classes.codexPlanLabel}>{t('codex_quota.plan_label')}</span>
               <span className={planValueClass}>{planLabel}</span>

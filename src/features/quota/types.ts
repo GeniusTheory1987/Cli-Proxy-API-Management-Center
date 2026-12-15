@@ -104,6 +104,8 @@ export function bindQuotaClasses(module: Record<string, string>, source: string)
 export interface QuotaBodyProps<TState> {
   quota: TState;
   classes: QuotaClassMap;
+  /** Hide the provider's plan chip while keeping expiry/credits (used by auth-file cards). */
+  hidePlan?: boolean;
   /** Host-owned chips appended to the provider's plan row (`codexPlanItem` spans). */
   planItems?: ReactNode;
   /** Host-owned content placed right after the plan row, before usage rows. */
